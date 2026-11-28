@@ -777,11 +777,33 @@ h1.splash-header {
 /* All-modules cards: Lessons::renderAll() wraps modules in #box > article.card */
 #box article.card {
   display: inline-block;
-  padding: 0.5em;
+  padding: calc(0.5em + 2px);
   margin: 12px;
-  border: 1px solid #000;
+  border: 2px solid #c5ced8;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(90, 104, 120, 0.10), 0 1px 2px rgba(16, 24, 40, 0.05);
   height: 12em;
   overflow-y: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#box article.card:hover,
+#box article.card:focus-within {
+  z-index: 2;
+  transform: translateY(-3px);
+  border-color: #8eaaa0;
+  border-color: color-mix(in srgb, var(--primary, #337ab7) 55%, #d5dbe3);
+  box-shadow: 0 8px 16px rgba(16, 24, 40, 0.12);
+  box-shadow: 0 8px 16px rgba(16, 24, 40, 0.08), 0 0 22px color-mix(in srgb, var(--primary, #337ab7) 42%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  #box article.card,
+  #box article.card:hover,
+  #box article.card:focus-within {
+    transition: none;
+    transform: none;
+  }
 }
 #box article.card > div {
   height: 11em;
@@ -791,6 +813,246 @@ h1.splash-header {
 #box article.card .tsugi-card-description {
   margin: 0.2em 0 0 0;
   line-height: 2;
+}
+
+/* Content page: module cards in a left rail, selected module on the right */
+#body_container.tsugi-content-bleed {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+.tsugi-outline-page {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.tsugi-outline {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.tsugi-outline-nav {
+  flex: 0 0 20rem;
+  width: 20rem;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  position: sticky;
+  top: 6.5rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  border-right: 1px solid #ddd;
+}
+.tsugi-outline-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.tsugi-outline-nav .card {
+  display: block;
+  position: relative;
+  width: auto;
+  height: auto;
+  max-height: none;
+  margin: 0 0 0.5rem 0;
+  padding: calc(0.5em + 2px);
+  border: 2px solid #c5ced8;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(90, 104, 120, 0.10), 0 1px 2px rgba(16, 24, 40, 0.05);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.tsugi-outline-nav .card:hover,
+.tsugi-outline-nav .card:focus-within {
+  transform: translateY(-2px);
+  border-color: #5d8a78;
+  border-color: color-mix(in srgb, var(--primary, #337ab7) 72%, #d5dbe3);
+  box-shadow: 0 4px 10px rgba(16, 24, 40, 0.1), 0 0 0 3px rgba(10, 75, 51, 0.12);
+  box-shadow: 0 4px 10px rgba(16, 24, 40, 0.08), 0 0 0 3px color-mix(in srgb, var(--primary, #337ab7) 22%, transparent);
+}
+.tsugi-outline-main.tsugi-outline-leave {
+  opacity: 0.4;
+  transition: opacity 0.22s ease;
+}
+.tsugi-outline-main.tsugi-outline-enter {
+  animation: tsugi-outline-enter 0.32s ease;
+}
+@keyframes tsugi-outline-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tsugi-outline-nav .card,
+  .tsugi-outline-nav .card:hover,
+  .tsugi-outline-nav .card:focus-within,
+  .tsugi-outline-nav .card.tsugi-outline-selected:hover,
+  .tsugi-outline-nav .card.tsugi-outline-selected:focus-within,
+  .tsugi-outline-main.tsugi-outline-leave {
+    transition: none;
+    transform: none;
+  }
+  .tsugi-outline-main.tsugi-outline-enter {
+    animation: none;
+  }
+}
+.tsugi-outline-nav .card > div {
+  position: relative;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.tsugi-outline-nav .tsugi-lessons-module-card-link {
+  display: block;
+  overflow: visible;
+}
+.tsugi-outline-nav .tsugi-lessons-module-card-link br {
+  display: none;
+}
+.tsugi-outline-nav .tsugi-card-description {
+  clear: both;
+  margin: 0;
+  line-height: 1.35;
+  max-height: 2.7em;
+  overflow: hidden;
+  position: relative;
+}
+.tsugi-outline-nav .tsugi-card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.tsugi-outline-nav .tsugi-card-more {
+  position: absolute;
+  right: 0.5em;
+  bottom: 0.45em;
+  z-index: 2;
+  margin: 0;
+  padding: 0 0.1em 0 1.15em;
+  border: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #fff 0.7em);
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.tsugi-outline-nav .card.tsugi-outline-selected .tsugi-card-more {
+  background: linear-gradient(90deg, rgba(244,248,251,0), #f4f8fb 0.7em);
+}
+.tsugi-card-popup {
+  position: fixed;
+  z-index: 40;
+  max-width: 20rem;
+  max-height: 14rem;
+  overflow: auto;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  background: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.16);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.tsugi-outline-nav .card.tsugi-outline-selected {
+  border: 2px solid #337ab7;
+  background: #f4f8fb;
+  box-shadow: inset 3px 0 0 #337ab7;
+}
+.tsugi-outline-nav .card.tsugi-outline-selected:hover,
+.tsugi-outline-nav .card.tsugi-outline-selected:focus-within {
+  border-color: #337ab7;
+  transform: translateY(-2px);
+  box-shadow: inset 3px 0 0 #337ab7, 0 4px 10px rgba(51, 122, 183, 0.12), 0 0 0 3px rgba(51, 122, 183, 0.16);
+}
+@media (max-width: 767px) {
+  .tsugi-outline {
+    flex-direction: column;
+  }
+  .tsugi-outline-nav {
+    position: relative;
+    top: 0;
+    flex: none;
+    width: 100%;
+    max-height: 40vh;
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+    padding: 0.35rem 0.35rem 0.75rem;
+  }
+}
+
+/* Result signature next to an LTI link */
+.tsugi-lti-link-meta {
+  display: inline;
+  margin-left: 0.25em;
+  white-space: nowrap;
+}
+.tsugi-assignments-rl-sig-sep {
+  color: #767676;
+  margin: 0 0.25em;
+  font-weight: normal;
+}
+.tsugi-assignments-rl-sig {
+  font-family: monospace;
+  font-size: 0.9em;
+  color: #343a40;
+  font-weight: 500;
+}
+
+/* In-page link modal (same chrome as the Kaltura overlay) */
+.tsugi-link-modal-content {
+  background-color: #fff;
+  width: 90%;
+  max-width: 1100px;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.tsugi-link-modal-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.5em 2.75em 0.5em 0.75em;
+  border-bottom: 1px solid #ddd;
+  background: #f5f5f5;
+  position: relative;
+}
+.tsugi-link-modal-title {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tsugi-link-modal-open-new {
+  flex: 0 0 auto;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.tsugi-link-modal-close {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #333;
+}
+.tsugi-link-modal-close:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+.tsugi-link-modal-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+.tsugi-inline-embed {
+  display: block;
+  width: 100%;
+  height: 640px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
 }
 
 /* Full-screen loader (e.g. waterfall / transitions on lessons index) */
