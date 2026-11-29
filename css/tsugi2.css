@@ -1029,7 +1029,7 @@ h1.splash-header {
   font-size: 0.85em;
   white-space: nowrap;
 }
-.tsugi-link-modal-close {
+.tsugi-overlay-close.tsugi-link-modal-close {
   position: absolute;
   top: 50%;
   right: 10px;
@@ -1038,8 +1038,9 @@ h1.splash-header {
   border: 1px solid rgba(0, 0, 0, 0.2);
   color: #333;
 }
-.tsugi-link-modal-close:hover {
+.tsugi-overlay-close.tsugi-link-modal-close:hover {
   background: rgba(0, 0, 0, 0.15);
+  color: #333;
 }
 .tsugi-link-modal-frame {
   flex: 1 1 auto;
