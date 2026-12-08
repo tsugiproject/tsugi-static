@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  collapse_walkthrough: true
+  poem: false
+  suggested_labels: false
+  auto_assign_reviewers: false
+
+  # Only the files we write. The rest of this repo is a copied library
+  # (Bootstrap, Font Awesome, jQuery, CKEditor, and the rest).
+  path_filters:
+    - "css/tsugi.css"
+    - "css/tsugi2.css"
+    - "css/theme-customizations.css"
+    - "js/tsugiscripts.js"
+    - "js/tsugiscripts_head.js"
+    - "js/tsugi-spa.js"
+    - "js/tsugi-spa.md"
+    - "js/trans_sid.js"
+    - "js/trans_sid.md"
+    - "qa/**"
+    - ".github/**"
+    - ".coderabbit.yaml"
+    - "index.php"
+    - "README.md"
+    - "LICENSE"
+    - ".gitignore"
+    - ".htaccess"
+    - "!bootstrap-*/**"
+    - "!font-awesome-*/**"
+    - "!fontawesome-*/**"
+    - "!html5shiv/**"
+    - "!plugins/**"
+    - "!polyfill/**"
+    - "!respond/**"
+    - "!tmpljs-*/**"
+    - "!util/**"
+    - "!webcomponents/**"
+    - "!js/annotator-*/**"
+    - "!js/jquery*/**"
+    - "!js/sqlite/**"
+    - "!js/stickygrader/**"
+    - "!js/*.min.js"
+    - "!css/custom-theme/**"
+    - "!**/*.min.js"
+    - "!**/*.min.css"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Review only Tsugi-owned files. Bootstrap, Font Awesome, jQuery, jQuery UI, CKEditor, and the other copied libraries are vendored on purpose. Do not ask to upgrade, reformat, or fix them.
+
+  auto_review:
+    enabled: true
+    drafts: false
+
+  finishing_touches:
+    docstrings:
+      enabled: false
+    unit_tests:
+      enabled: false
