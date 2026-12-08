@@ -1,0 +1,28 @@
+name: syntax
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: JavaScript syntax
+        run: |
+          node --check js/tsugiscripts.js
+          node --check js/tsugiscripts_head.js
+          node --check js/tsugi-spa.js
+          node --check js/waterfall-light.js
+
+      - name: CSS syntax
+        run: |
+          npm install --prefix "$RUNNER_TEMP/css-tree" css-tree@2.3.1
+          NODE_PATH="$RUNNER_TEMP/css-tree/node_modules" node qa/check-css.js \
+            css/tsugi.css css/tsugi2.css css/theme-customizations.css
