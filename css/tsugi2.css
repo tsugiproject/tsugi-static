@@ -787,7 +787,8 @@ body.tsugi-store .app > .panel.panel-default {
   display: inline-block;
   padding: calc(0.5em + 2px);
   margin: 12px;
-  background: #fff;
+  background: var(--background-color, #fff);
+  color: var(--text, inherit);
   height: 12em;
   overflow-y: hidden;
   cursor: pointer;
@@ -1052,6 +1053,8 @@ body.tsugi-store .bx-wrapper .bx-pager.bx-default-pager a {
   max-height: none;
   margin: 0 0 0.5rem 0;
   padding: calc(0.5em + 2px);
+  background: var(--background-color, #fff);
+  color: var(--text, inherit);
   border: 2px solid #c5ced8;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -1127,14 +1130,14 @@ body.tsugi-store .bx-wrapper .bx-pager.bx-default-pager a {
   margin: 0;
   padding: 0 0.1em 0 1.15em;
   border: 0;
-  background: linear-gradient(90deg, rgba(255,255,255,0), #fff 0.7em);
+  background: linear-gradient(90deg, transparent, var(--background-color, #fff) 0.7em);
   color: inherit;
   font: inherit;
   line-height: inherit;
   cursor: pointer;
 }
 .tsugi-outline-nav .card.tsugi-outline-selected .tsugi-card-more {
-  background: linear-gradient(90deg, rgba(244,248,251,0), #f4f8fb 0.7em);
+  background: linear-gradient(90deg, transparent, var(--background-focus, #f4f8fb) 0.7em);
 }
 .tsugi-card-popup {
   position: fixed;
@@ -1154,7 +1157,8 @@ body.tsugi-store .bx-wrapper .bx-pager.bx-default-pager a {
 }
 .tsugi-outline-nav .card.tsugi-outline-selected {
   border: 2px solid #337ab7;
-  background: #f4f8fb;
+  background: var(--background-focus, #f4f8fb);
+  color: var(--text, inherit);
   box-shadow: inset 3px 0 0 #337ab7;
 }
 .tsugi-outline-nav .card.tsugi-outline-selected:hover,
@@ -1431,6 +1435,14 @@ ul.pager.tsugi-lessons-pager > li:nth-child(2) {
 }
 ul.pager.tsugi-lessons-pager > li:last-child {
   text-align: right;
+}
+ul.pager.tsugi-lessons-pager > li > a,
+ul.pager.tsugi-lessons-pager > li > span {
+  background-color: var(--background-color, #fff);
+}
+ul.pager.tsugi-lessons-pager > li > a:hover,
+ul.pager.tsugi-lessons-pager > li > a:focus {
+  background-color: var(--background-focus, #eee);
 }
 
 /* --------------------------------------------------------------------------
@@ -1851,6 +1863,32 @@ li.tsugi-lessons-module-lti[id^="tsugi-rl-"] {
 .tsugi-cal-wrap { max-width: 960px; margin: 0 auto 2em; }
 .tsugi-cal-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5em; margin-bottom: 1em; }
 .tsugi-cal-nav h1 { margin: 0; font-size: 1.5em; }
+.tsugi-cal-views .btn.btn-default,
+.tsugi-cal-nav .btn.btn-default,
+.tsugi-due-list-more .btn.btn-default {
+  background-color: var(--background-color, #fff);
+  color: var(--text, #333);
+  border-color: color-mix(in srgb, var(--text, #333) 35%, var(--background-color, #fff));
+}
+.tsugi-cal-views .btn.btn-default:hover,
+.tsugi-cal-views .btn.btn-default:focus,
+.tsugi-cal-nav .btn.btn-default:hover,
+.tsugi-cal-nav .btn.btn-default:focus,
+.tsugi-due-list-more .btn.btn-default:hover,
+.tsugi-due-list-more .btn.btn-default:focus {
+  background-color: color-mix(in srgb, var(--text, #333) 10%, var(--background-color, #fff));
+  color: var(--text, #333);
+}
+.tsugi-cal-views .btn.btn-default.active,
+.tsugi-cal-views .btn.btn-default.active:hover,
+.tsugi-cal-views .btn.btn-default.active:focus,
+.tsugi-cal-views .btn.btn-default:active,
+.tsugi-cal-nav .btn.btn-default:active,
+.tsugi-due-list-more .btn.btn-default:active {
+  background-color: color-mix(in srgb, var(--text, #333) 16%, var(--background-color, #fff));
+  color: var(--text, #333);
+  border-color: color-mix(in srgb, var(--text, #333) 55%, var(--background-color, #fff));
+}
 .tsugi-cal-table { table-layout: fixed; width: 100%; }
 .tsugi-cal-table th { text-align: center; width: 14.28%; }
 .tsugi-cal-day { vertical-align: top; min-height: 6em; height: 1px; overflow: hidden; }
@@ -1878,7 +1916,15 @@ li.tsugi-lessons-module-lti[id^="tsugi-rl-"] {
     color: #212529;
     font-weight: 600;
 }
-.tsugi-cal-today .tsugi-cal-day-inner { background: #fff8e1; border: 2px solid #f9a825; border-radius: 4px; }
+.tsugi-cal-today .tsugi-cal-day-inner {
+  background: #fff8e1;
+  border: 2px solid #f9a825;
+  border-radius: 4px;
+  color: #212529;
+}
+.tsugi-cal-today .tsugi-cal-daynum {
+  color: #212529;
+}
 .tsugi-cal-daynum { font-weight: 600; margin-bottom: 4px; flex-shrink: 0; }
 .tsugi-cal-events {
     list-style: none;
@@ -2003,7 +2049,8 @@ li.tsugi-lessons-module-lti[id^="tsugi-rl-"] {
 .nav-tabs > li.active > a:focus {
     border-width: 2px;
     border-color: #666 #666 transparent;
-    background-color: #fff;
+    background-color: var(--background-color, #fff);
+    color: var(--text, #555);
     background-clip: border-box;
 }
 
@@ -2035,7 +2082,7 @@ input.tsugi-step-box:focus-visible {
 
 .tsugi-step.tsugi-step-current {
   box-shadow: inset 3px 0 0 #1565c0;
-  background: #f5f9fd;
+  background: var(--background-focus, #f5f9fd);
 }
 
 ul > li.tsugi-step {
@@ -2054,7 +2101,8 @@ ul > li.tsugi-step {
   z-index: 30;
   margin: 0.2rem 0 1rem;
   padding: 0.4rem 0.65rem;
-  background: #f7f7f8;
+  background: var(--background-color, #f7f7f8);
+  color: var(--text, inherit);
   border: 1px solid #e2e2e6;
   border-radius: 6px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -2073,7 +2121,7 @@ ul > li.tsugi-step {
   margin-left: auto;
   padding: 0.12rem 0.45rem;
   line-height: 1;
-  color: #444;
+  color: var(--text, #444);
 }
 
 #tsugi-step-progress .tsugi-step-info[aria-expanded="true"],
@@ -2087,7 +2135,7 @@ ul > li.tsugi-step {
 .tsugi-step-progress .tsugi-step-info-panel {
   flex: 1 0 100%;
   margin: 0.15rem 0 0.05rem;
-  color: #444;
+  color: var(--text, #444);
   font-size: 0.85rem;
   line-height: 1.45;
 }
@@ -2097,7 +2145,8 @@ ul > li.tsugi-step {
   font: inherit;
   font-size: 0.85rem;
   line-height: 1.4;
-  background: #fff;
+  background: var(--background-color, #fff);
+  color: var(--text, inherit);
   border: 1px solid #ccc;
   border-radius: 4px;
   padding: 0.12rem 0.55rem;
@@ -2106,7 +2155,8 @@ ul > li.tsugi-step {
 
 #tsugi-step-progress button:hover:not(:disabled),
 .tsugi-step-progress button:hover:not(:disabled) {
-  background: #f0f0f0;
+  background: var(--background-focus, #f0f0f0);
+  color: var(--text, inherit);
 }
 
 #tsugi-step-progress button:disabled,
