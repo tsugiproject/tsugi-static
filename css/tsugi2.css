@@ -862,8 +862,10 @@ body.tsugi-store .app > .panel.panel-default > .panel-heading {
   min-height: 75px;
   flex-wrap: wrap;
   border-bottom: none;
+  /* Secondary is the text color on primary (buttons do the same). White-on-black
+     sets primary to white, so a hardcoded #fff title disappears. */
   background: var(--primary);
-  color: #fff;
+  color: var(--secondary, #fff);
   border-top-left-radius: calc(0.5rem - 2px);
   border-top-right-radius: calc(0.5rem - 2px);
 }
@@ -873,7 +875,7 @@ body.tsugi-store .app > .panel.panel-default > .panel-heading .heading-container
   margin: 0 0.5rem;
   font-weight: 500;
   line-height: normal;
-  color: #fff;
+  color: var(--secondary, #fff);
 }
 body.tsugi-store .app > .panel.panel-default > .panel-body {
   border: 0;
@@ -882,9 +884,12 @@ body.tsugi-store .app > .panel.panel-default > .panel-body {
   border-bottom-right-radius: calc(0.5rem - 2px);
   padding: 15px 25px 20px;
 }
-body.tsugi-store .app .panel-heading a {
+body.tsugi-store .app .panel-heading a,
+body.tsugi-store .app .panel-heading a:hover,
+body.tsugi-store .app .panel-heading a:focus {
   font-weight: 300;
   width: 100%;
+  color: var(--secondary, #fff);
 }
 body.tsugi-store .app .heading-container {
   display: flex;
